@@ -1,0 +1,33 @@
+# Fichiers compilés C/C++
+*.exe
+*.o
+*.obj
+*.dll
+*.a
+*.lib
+
+# Dossiers de compilation
+build/
+bin/
+Debug/
+Release/
+
+# Configuration locale
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Identifiants confidentiels
+config.local.json
+secrets.json
+.pgpass
+pgpass.conf
+
+# Sauvegardes PostgreSQL
+*.backup
+*.dump
+
+# Fichiers temporaires
+*.log
+*.tmp
