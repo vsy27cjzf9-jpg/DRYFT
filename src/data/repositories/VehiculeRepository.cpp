@@ -3,21 +3,11 @@
 #include <stdexcept>
 #include <string>
 
-static const std::string REQUETE_BASE =
-
-    "SELECT v.id, v.immatriculation, "
-    "v.marque, v.modele, v.annee, "
-    "v.kilometrage, v.agence_id, v.statut, "
-    "c.code, c.tarif_journalier, "
-    "c.forfait_km, c.prix_km_supplementaire "
-    "FROM dryft.vehicules v "
-    "JOIN dryft.categories_vehicules c "
-    "ON c.id = v.categorie_id ";
-
 VehiculeRepository::VehiculeRepository(
-    ConnexionBD& bd
+    ConnexionBD& bd,
+    const std::string& jeton
 )
-    : bd(bd)
+    : bd(bd), jeton(jeton)
 {
 }
 
@@ -122,7 +112,9 @@ std::vector<std::unique_ptr<Vehicule>>
 VehiculeRepository::listerTous() const {
 
     auto resultat = bd.executer(
-        REQUETE_BASE + "ORDER BY v.id"
+        "SELECT * FROM dryft.lister_vehicules("
+        "$1::text, FALSE, NULL::bigint) ORDER BY id",
+        {jeton}
     );
 
     std::vector<std::unique_ptr<Vehicule>> vehicules;
@@ -141,9 +133,9 @@ std::vector<std::unique_ptr<Vehicule>>
 VehiculeRepository::listerDisponibles() const {
 
     auto resultat = bd.executer(
-        REQUETE_BASE +
-        "WHERE v.statut = $1 ORDER BY v.id",
-        {std::string("DISPONIBLE")}
+        "SELECT * FROM dryft.lister_vehicules("
+        "$1::text, TRUE, NULL::bigint) ORDER BY id",
+        {jeton}
     );
 
     std::vector<std::unique_ptr<Vehicule>> vehicules;
@@ -171,8 +163,9 @@ VehiculeRepository::trouverParId(
     }
 
     auto resultat = bd.executer(
-        REQUETE_BASE + "WHERE v.id = $1",
-        {std::to_string(id)}
+        "SELECT * FROM dryft.lister_vehicules("
+        "$1::text, FALSE, $2::bigint)",
+        {jeton, std::to_string(id)}
     );
 
     if (PQntuples(resultat.get()) == 0) {

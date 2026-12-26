@@ -38,7 +38,7 @@ std::string lireMotDePasse(const std::string& message)
         {
             _getch();
         }
-        else
+        else if (c >= 32)
         {
             motDePasse += static_cast<char>(c);
         }
@@ -83,7 +83,6 @@ int main()
 
         UtilisateurRepository utilisateurs(bd);
         ClientRepository clients(bd);
-        VehiculeRepository vehicules(bd);
         ReservationRepository reservations(bd);
         LocationRepository locations(bd);
 
@@ -91,7 +90,9 @@ int main()
 
         auto session = auth.connecter(
             "admin@dryft.local",
-            lireMotDePasse("Mot de passe administrateur DRYFT : ")
+            lireMotDePasse(
+                "Mot de passe administrateur DRYFT : "
+            )
         );
 
         if (!session)
@@ -102,6 +103,9 @@ int main()
         }
 
         const std::string jeton = session->jetonSession;
+
+        // Repository securise par session
+        VehiculeRepository vehicules(bd, jeton);
 
         auto chercherReservation =
             [&](std::int64_t id)
@@ -129,7 +133,8 @@ int main()
             return std::nullopt;
         };
 
-        // Isolation des tests qui doivent echouer
+        // Isolation des operations qui doivent echouer
+
         auto operationRefusee =
             [&](auto operation, const std::string& attendu)
         {
@@ -172,6 +177,7 @@ int main()
         try
         {
             // Selection de deux agences differentes
+
             auto flotte = vehicules.listerDisponibles();
 
             if (flotte.empty())
@@ -181,11 +187,17 @@ int main()
                 );
             }
 
-            const Vehicule* vehicule = flotte.front().get();
+            const Vehicule* vehicule =
+                flotte.front().get();
 
             vehiculeId = vehicule->getId();
             agenceDepart = vehicule->getAgenceId();
             kmDepart = vehicule->getKilometrage();
+
+            // Tarification dynamique selon la categorie
+
+            const TarifCategorie tarifAttendu =
+                vehicule->getTarif();
 
             for (const auto& v : flotte)
             {
@@ -204,6 +216,7 @@ int main()
             }
 
             // Client temporaire
+
             std::string suffixe = std::to_string(
                 std::chrono::duration_cast<
                     std::chrono::milliseconds
@@ -224,7 +237,8 @@ int main()
             client.telephone = "0600000000";
 
             std::int64_t clientId = clients.ajouter(
-                jeton, client
+                jeton,
+                client
             );
 
             verifier(
@@ -233,6 +247,7 @@ int main()
             );
 
             // Dates proches de l'heure du serveur
+
             auto dates = bd.executer(
                 "SELECT "
                 "clock_timestamp() + interval '8 seconds', "
@@ -246,6 +261,7 @@ int main()
                 PQgetvalue(dates.get(), 0, 1);
 
             // Reservation multi-agences
+
             reservationId = reservations.creer(
                 jeton,
                 clientId,
@@ -260,14 +276,20 @@ int main()
                 chercherReservation(reservationId);
 
             verifier(
-                "Reservation multi-agences et forfait 300 km",
+                "Reservation multi-agences et tarif dynamique",
                 reservation &&
                 reservation->agenceDepartId == agenceDepart &&
                 reservation->agenceRetourId == agenceRetour &&
-                reservation->tarif.forfaitKm == 300
+                reservation->tarif.forfaitKm ==
+                    tarifAttendu.forfaitKm &&
+                reservation->tarif.tarifJournalier ==
+                    tarifAttendu.tarifJournalier &&
+                reservation->tarif.prixKmSupplementaire ==
+                    tarifAttendu.prixKmSupplementaire
             );
 
             // Conflit de reservation
+
             verifier(
                 "Double reservation refusee",
                 operationRefusee(
@@ -288,11 +310,15 @@ int main()
             );
 
             // Preparation du contrat
+
             std::int64_t locationId = locations.preparer(
-                jeton, reservationId
+                jeton,
+                reservationId
             );
 
-            auto location = chercherLocation(locationId);
+            auto location =
+                chercherLocation(locationId);
+
             auto reservationConvertie =
                 chercherReservation(reservationId);
 
@@ -303,12 +329,16 @@ int main()
                 reservationConvertie &&
                 location->statut == "PREPAREE" &&
                 reservationConvertie->statut == "CONVERTIE" &&
-                location->tarif.forfaitKm == 300 &&
+                location->tarif.forfaitKm ==
+                    tarifAttendu.forfaitKm &&
                 location->tarif.tarifJournalier ==
-                    reservation->tarif.tarifJournalier
+                    reservation->tarif.tarifJournalier &&
+                location->tarif.prixKmSupplementaire ==
+                    reservation->tarif.prixKmSupplementaire
             );
 
             // Attendre le debut de la reservation
+
             std::this_thread::sleep_for(
                 std::chrono::seconds(9)
             );
@@ -331,6 +361,7 @@ int main()
             );
 
             // Depart du vehicule
+
             locations.demarrer(
                 jeton,
                 locationId,
@@ -339,7 +370,8 @@ int main()
                 "BON_ETAT"
             );
 
-            location = chercherLocation(locationId);
+            location =
+                chercherLocation(locationId);
 
             verifier(
                 "Depart et inspection enregistres",
@@ -361,6 +393,7 @@ int main()
             );
 
             // Retour avec kilometrage incorrect
+
             verifier(
                 "Kilometrage de retour invalide refuse",
                 operationRefusee(
@@ -378,7 +411,8 @@ int main()
                 )
             );
 
-            // Retour valide avec dommages majeurs
+            // Retour avec dommages majeurs
+
             locations.cloturer(
                 jeton,
                 locationId,
@@ -388,7 +422,8 @@ int main()
                 std::string("Inspection de test")
             );
 
-            location = chercherLocation(locationId);
+            location =
+                chercherLocation(locationId);
 
             verifier(
                 "Cloture et inspection de retour",
@@ -412,20 +447,25 @@ int main()
             );
 
             // Controle des autorisations
+
             verifier(
                 "Acces sans session valide refuse",
                 operationRefusee(
                     [&]()
                     {
-                        locations.listerToutes("jeton-invalide");
+                        locations.listerToutes(
+                            "jeton-invalide"
+                        );
                     },
                     ""
                 )
             );
 
-            // Annulation des modifications du test
+            // Annulation des modifications
+
             bd.executer("ROLLBACK");
         }
+
         catch (...)
         {
             bd.executer("ROLLBACK");
@@ -449,12 +489,14 @@ int main()
         auth.deconnecter(*session);
 
         std::cout << "\n============================\n";
+
         std::cout << "RESULTAT : "
                   << reussis << "/" << total
                   << " TESTS PASSED\n";
 
         return reussis == total ? 0 : 1;
     }
+
     catch (const std::exception& e)
     {
         std::cerr << "[ERREUR] "
