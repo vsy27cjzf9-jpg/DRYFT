@@ -6,7 +6,8 @@ static const std::string REQUETE_CLIENTS =
 
     "SELECT id, nom, prenom, cin, numero_permis, "
     "to_char(date_expiration_permis, 'YYYY-MM-DD'), "
-    "telephone, email, adresse, actif "
+    "telephone, email, adresse, actif, "
+    "to_char(date_naissance, 'YYYY-MM-DD') "
     "FROM dryft.lister_clients($1, $2::bigint)";
 
 ClientRepository::ClientRepository(
@@ -40,11 +41,13 @@ Client ClientRepository::construire(
         PQgetvalue(r, ligne, 6);
 
     if (!PQgetisnull(r, ligne, 7)) {
+
         client.email =
             PQgetvalue(r, ligne, 7);
     }
 
     if (!PQgetisnull(r, ligne, 8)) {
+
         client.adresse =
             PQgetvalue(r, ligne, 8);
     }
@@ -53,11 +56,17 @@ Client ClientRepository::construire(
         PQgetvalue(r, ligne, 9)
     ) == "t";
 
+    if (!PQgetisnull(r, ligne, 10)) {
+
+        client.dateNaissance =
+            PQgetvalue(r, ligne, 10);
+    }
+
     return client;
 }
 
 
-// READ: All customers
+// READ : Tous les clients
 
 std::vector<Client>
 ClientRepository::listerTous(
@@ -84,7 +93,7 @@ ClientRepository::listerTous(
 }
 
 
-// READ: Find a customer
+// READ : Recherche par identifiant
 
 std::optional<Client>
 ClientRepository::trouverParId(
@@ -112,7 +121,7 @@ ClientRepository::trouverParId(
 }
 
 
-// Shared CREATE / UPDATE method
+// Methode commune CREATE / UPDATE
 
 std::int64_t ClientRepository::enregistrer(
     const std::string& jeton,
@@ -130,7 +139,7 @@ std::int64_t ClientRepository::enregistrer(
 
         "SELECT dryft.enregistrer_client("
         "$1, $2::bigint, $3, $4, $5, "
-        "$6, $7::date, $8, $9, $10)",
+        "$6, $7::date, $8, $9, $10, $11::date)",
 
         {
             jeton,
@@ -142,7 +151,8 @@ std::int64_t ClientRepository::enregistrer(
             client.dateExpirationPermis,
             client.telephone,
             client.email,
-            client.adresse
+            client.adresse,
+            client.dateNaissance
         }
     );
 
@@ -152,7 +162,7 @@ std::int64_t ClientRepository::enregistrer(
 }
 
 
-// CREATE
+// CREATE : Ajouter un client
 
 std::int64_t ClientRepository::ajouter(
     const std::string& jeton,
@@ -167,7 +177,7 @@ std::int64_t ClientRepository::ajouter(
 }
 
 
-// UPDATE
+// UPDATE : Modifier un client
 
 void ClientRepository::modifier(
     const std::string& jeton,
@@ -189,7 +199,7 @@ void ClientRepository::modifier(
 }
 
 
-// DELETE: Soft deletion
+// DELETE : Desactivation logique
 
 void ClientRepository::desactiver(
     const std::string& jeton,
