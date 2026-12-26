@@ -43,14 +43,16 @@ BEGIN
 
     INSERT INTO dryft.clients (
         nom, prenom, cin, numero_permis,
-        date_expiration_permis, telephone
+        date_expiration_permis, telephone,
+        date_naissance
     )
     VALUES (
         'Test', 'Client',
         'T' || suffixe,
         'P' || suffixe,
         CURRENT_DATE + 365,
-        '0600000000'
+        '0600000000',
+        DATE '1990-01-01'
     )
     RETURNING id INTO v_client;
 

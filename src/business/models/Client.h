@@ -20,6 +20,9 @@ struct Client {
     std::optional<std::string> adresse;
 
     bool actif = true;
+
+    // Date de naissance au format YYYY-MM-DD
+    std::optional<std::string> dateNaissance;
 };
 
 #endif

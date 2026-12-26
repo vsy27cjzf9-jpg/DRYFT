@@ -220,6 +220,7 @@ int main()
             client.cin = "TST" + suffixe;
             client.numeroPermis = "PER" + suffixe;
             client.dateExpirationPermis = "2035-12-31";
+            client.dateNaissance = "1990-01-01";
             client.telephone = "0600000000";
 
             std::int64_t clientId = clients.ajouter(
