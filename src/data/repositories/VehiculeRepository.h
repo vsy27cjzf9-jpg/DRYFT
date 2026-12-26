@@ -6,12 +6,14 @@
 
 #include <memory>
 #include <vector>
+#include <string>
 
 class VehiculeRepository {
 
 private:
 
     ConnexionBD& bd;
+    std::string jeton;
 
     static std::unique_ptr<Vehicule> construire(
         PGresult* resultat,
@@ -20,7 +22,10 @@ private:
 
 public:
 
-    explicit VehiculeRepository(ConnexionBD& bd);
+    VehiculeRepository(
+        ConnexionBD& bd,
+        const std::string& jeton
+    );
 
     std::vector<std::unique_ptr<Vehicule>>
         listerTous() const;
