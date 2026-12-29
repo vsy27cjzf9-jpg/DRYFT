@@ -1,0 +1,256 @@
+.table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.table-heading h2 {
+    margin: 0;
+}
+
+.table-heading span {
+    color: var(--lime);
+    font-size: 13px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    padding: 13px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--lime);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    padding: 16px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    background: var(--bg);
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 22px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #2A3238;
+}
+
+.vehicle-name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.vehicle-year {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.price {
+    color: var(--lime);
+    font-weight: bold;
+}
+
+.status-badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.DISPONIBLE {
+    background: #344725;
+    color: var(--lime);
+}
+
+.RESERVE {
+    background: #493B20;
+    color: #FACC70;
+}
+
+.EN_LOCATION {
+    background: #243C57;
+    color: #93C5FD;
+}
+
+.MAINTENANCE {
+    background: #493420;
+    color: #FDBA74;
+}
+
+.HORS_SERVICE {
+    background: #482A30;
+    color: #FCA5A5;
+}
+
+#message {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 700px) {
+    .filters {
+        flex-direction: column;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.primary-button {
+    background: var(--lime);
+    color: var(--bg);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #dcff94;
+}
+
+.primary-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.vehicle-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-button,
+.danger-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.edit-button {
+    color: var(--lime);
+}
+
+.edit-button:hover {
+    border-color: var(--lime);
+}
+
+.danger-button {
+    color: #FCA5A5;
+}
+
+.danger-button:hover {
+    border-color: #FCA5A5;
+}
+
+#vehicleDialog {
+    width: min(650px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+#vehicleDialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+#vehicleDialog h2 {
+    margin: 0 0 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-grid label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.form-grid input,
+.form-grid select {
+    display: block;
+    margin-top: 8px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    border-color: var(--lime);
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#formMessage {
+    font-size: 13px;
+    color: #FCA5A5;
+}
+
+@media (max-width: 550px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

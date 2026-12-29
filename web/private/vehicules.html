@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DRYFT | Flotte automobile</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/vehicules.css">
+
+    <script src="/vehicules.js" defer></script>
+    <script src="/vehicules-gestion.js" defer></script>
+<link rel="stylesheet" href="/workspace.css"><script src="/workspace.js" defer></script><link rel="stylesheet" href="/vehicules-catalogue.css"><script src="/vehicules-catalogue.js" defer></script></head>
+
+<body class="workspace fleet-page">
+
+    <aside class="sidebar app-sidebar" id="workspaceSidebar">
+
+        <div class="sidebar-head">
+
+            <a href="/" class="logo" aria-label="DRYFT - Accueil">
+                <span class="logo-full">DRYFT<b>.</b></span>
+                <span class="logo-short">D<b>.</b></span>
+            </a>
+
+            <button id="sidebarToggle"
+                    class="sidebar-toggle"
+                    type="button"
+                    aria-label="Réduire le menu"
+                    aria-expanded="true"
+                    aria-controls="workspaceMenu">
+                <span data-icon="menu"></span>
+            </button>
+
+        </div>
+
+        <div id="workspaceMenu" class="workspace-menu">
+
+            <nav aria-label="Menu de gestion">
+
+                <div class="nav-group">
+
+                    <p class="group-label">PILOTAGE</p>
+
+                    <a href="/dashboard" 
+                       aria-label="Tableau de bord" title="Tableau de bord">
+                        <span data-icon="dashboard"></span>
+                        <span class="nav-text">Tableau de bord</span>
+                    </a>
+
+                    <a href="/dashboard#flotte" aria-label="État de la flotte"
+                       title="État de la flotte">
+                        <span data-icon="chart"></span>
+                        <span class="nav-text">État de la flotte</span>
+                    </a>
+
+                </div>
+
+                <div class="nav-group">
+
+                    <p class="group-label">OPÉRATIONS</p>
+
+                    <a href="/vehicules" class="active" aria-current="page" aria-label="Véhicules" title="Véhicules">
+                        <span data-icon="car"></span>
+                        <span class="nav-text">Véhicules</span>
+                    </a>
+
+                    <a href="/clients" aria-label="Clients" title="Clients">
+                        <span data-icon="users"></span>
+                        <span class="nav-text">Clients</span>
+                    </a>
+
+                    <a href="/reservations" aria-label="Réservations" title="Réservations">
+                        <span data-icon="calendar"></span>
+                        <span class="nav-text">Réservations</span>
+                    </a>
+
+                    <a href="/locations" aria-label="Locations" title="Locations">
+                        <span data-icon="contract"></span>
+                        <span class="nav-text">Locations</span>
+                    </a>
+
+                </div>
+
+                <div class="nav-group">
+
+                    <p class="group-label">NAVIGATION</p>
+
+                    <a href="/" aria-label="Accueil" title="Accueil">
+                        <span data-icon="home"></span>
+                        <span class="nav-text">Accueil</span>
+                    </a>
+
+                </div>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <button class="logout" id="logout"
+                        aria-label="Déconnexion" title="Déconnexion">
+                    <span data-icon="logout"></span>
+                    <span class="nav-text">Déconnexion</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Flotte automobile</h1>
+
+                <p>
+                    Consultez les véhicules de votre parc.
+                </p>
+            </div>
+
+            <button id="ajouterVehicule" class="primary-button" hidden>
+                + Ajouter un véhicule
+            </button>
+
+            <button class="refresh" id="refresh">
+                Actualiser
+            </button>
+
+        </header>
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <p>Véhicules au total</p>
+                <strong id="total">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <p>Disponibles</p>
+                <strong id="disponibles">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <p>En location</p>
+                <strong id="locations">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <p>Maintenance</p>
+                <strong id="maintenance">—</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="table-heading">
+                <h2>Parc automobile</h2>
+                <span id="nombreResultats"></span>
+            </div>
+
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="recherche"
+                    placeholder="Marque, modèle, immatriculation..."
+                >
+
+                <select id="categorie">
+                    <option value="">Toutes les catégories</option>
+                    <option value="ECONOMIQUE">Économique</option>
+                    <option value="SUV">SUV</option>
+                    <option value="PREMIUM">Premium</option>
+                </select>
+
+                <select id="statut">
+                    <option value="">Tous les statuts</option>
+                    <option value="DISPONIBLE">Disponible</option>
+                    <option value="RESERVE">Réservé</option>
+                    <option value="EN_LOCATION">En location</option>
+                    <option value="MAINTENANCE">Maintenance</option>
+                    <option value="HORS_SERVICE">Hors service</option>
+                </select>
+
+            </div>
+
+            <div id="message" role="status"></div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Véhicule</th>
+                            <th>Immatriculation</th>
+                            <th>Catégorie</th>
+                            <th>Kilométrage</th>
+                            <th>Agence</th>
+                            <th>Tarif / jour</th>
+                            <th>Forfait</th>
+                            <th>Statut</th>
+                            <th id="actionsHeader" hidden>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="vehicules"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+    <dialog id="vehicleDialog">
+
+    <form id="vehicleForm">
+
+        <h2 id="dialogTitle">Ajouter un véhicule</h2>
+
+        <input type="hidden" name="id">
+
+        <div class="form-grid">
+
+            <label>
+                Immatriculation
+                <input name="immatriculation"
+                       maxlength="30" required>
+            </label>
+
+            <label>
+                Marque
+                <input name="marque"
+                       maxlength="80" required>
+            </label>
+
+            <label>
+                Modèle
+                <input name="modele"
+                       maxlength="80" required>
+            </label>
+
+            <label>
+                Année
+                <input name="annee" type="number"
+                       min="1886" required>
+            </label>
+
+            <label>
+                Kilométrage
+                <input name="kilometrage" type="number"
+                       min="0" required>
+            </label>
+
+            <label>
+                Agence
+                <select name="agence" required></select>
+            </label>
+
+            <label>
+                Catégorie
+                <select name="categorie" required></select>
+            </label>
+
+        </div>
+
+        <p id="formMessage" role="status"></p>
+
+        <div class="form-buttons">
+
+            <button type="button"
+                    id="annulerVehicule"
+                    class="refresh">
+                Annuler
+            </button>
+
+            <button type="submit" class="primary-button">
+                Enregistrer
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+</body>
+</html>
+

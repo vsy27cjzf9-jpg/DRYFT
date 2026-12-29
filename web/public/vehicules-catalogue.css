@@ -1,0 +1,249 @@
+/* PAGE FLOTTE AUTOMOBILE */
+
+.fleet-page .topbar > div:first-child {
+    margin-right: auto;
+}
+
+.fleet-page .topbar {
+    flex-wrap: wrap;
+}
+
+.fleet-page .stat-card {
+    border-radius: 12px;
+    border: 1px solid #FFFFFF12;
+    border-left: 3px solid #C5F34A55;
+    transition: transform .25s;
+}
+
+.fleet-page .stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.fleet-page .stat-card strong {
+    font-size: 40px;
+    letter-spacing: -1.5px;
+}
+
+.fleet-page .table-heading {
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.view-switch {
+    display: flex;
+    padding: 4px;
+    background: #111417;
+    border: 1px solid #FFFFFF15;
+    border-radius: 8px;
+    margin-left: auto;
+}
+
+.view-switch button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 17px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.view-switch button.active {
+    background: var(--lime);
+    color: #111417;
+}
+
+.view-switch button:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+}
+
+/* CATALOGUE */
+
+.vehicle-catalogue {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.vehicle-card {
+    background: #1D2428;
+    border: 1px solid #FFFFFF12;
+    border-radius: 12px;
+    overflow: hidden;
+
+    transition:
+        transform .25s,
+        border-color .25s,
+        box-shadow .25s;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-4px);
+    border-color: #C5F34A50;
+    box-shadow: 0 12px 25px #00000025;
+}
+
+.vehicle-card-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    background-size: 100% 300%;
+    background-repeat: no-repeat;
+    background-color: #101417;
+}
+
+.vehicle-card-photo.no-photo {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: linear-gradient(145deg, #28302F, #121619);
+}
+
+.vehicle-card-photo .status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    box-shadow: 0 3px 12px #00000025;
+}
+
+.vehicle-card-content {
+    padding: 22px;
+}
+
+.vehicle-category {
+    margin: 0 0 10px;
+    color: var(--lime);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.vehicle-card-content h3 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -.6px;
+    line-height: 1.3;
+}
+
+.vehicle-identification {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.vehicle-specifications {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    padding: 18px 0;
+    margin-top: 20px;
+    border-top: 1px solid #FFFFFF12;
+    border-bottom: 1px solid #FFFFFF12;
+}
+
+.vehicle-specification {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.vehicle-specification span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.vehicle-specification strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.vehicle-card-price {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.vehicle-card-price strong {
+    color: var(--lime);
+    font-size: 25px;
+    letter-spacing: -.8px;
+}
+
+.vehicle-forfait {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.vehicle-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #FFFFFF12;
+}
+
+.vehicle-card-actions button {
+    flex: 1;
+    padding-block: 11px;
+}
+
+/* TABLEAU */
+
+.fleet-page .table-wrapper {
+    border: 1px solid #FFFFFF12;
+    border-radius: 9px;
+}
+
+.fleet-page th {
+    background: #14191D;
+    padding-block: 18px;
+}
+
+.fleet-page td {
+    border-bottom-color: #FFFFFF12;
+}
+
+.fleet-page tbody tr:hover {
+    background: #C5F34A08;
+}
+
+.fleet-page .filters input,
+.fleet-page .filters select {
+    background: #171C20;
+    border-color: #FFFFFF16;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1300px) {
+
+    .vehicle-catalogue {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+
+    .vehicle-catalogue {
+        grid-template-columns: 1fr;
+    }
+
+    .view-switch {
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vehicle-card {
+        transition: none;
+    }
+}

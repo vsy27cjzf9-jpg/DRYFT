@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111417">
+    <title>DRYFT — La maîtrise de votre flotte</title>
+    <link rel="stylesheet" href="/home.css">
+<script src="/home-catalogue.js" defer></script></head>
+
+<body>
+
+
+<header class="header">
+
+    <div class="container navigation">
+
+        <a href="/" class="logo">
+            DRYFT<span>.</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+            <a href="#accueil">Accueil</a>
+            <a href="#flotte">Notre flotte</a><a href="#catalogue">Catalogue</a>
+            <a href="#fonctionnalites">Fonctionnalités</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="/login.html" class="nav-login">
+                Mon espace
+                <span>↗</span>
+            </a>
+
+            <details class="mobile-menu">
+                <summary aria-label="Ouvrir le menu">
+                    ☰
+                </summary>
+
+                <nav aria-label="Navigation mobile">
+                    <a href="#accueil">Accueil</a>
+                    <a href="#flotte">Notre flotte</a><a href="#catalogue">Catalogue</a>
+                    <a href="#fonctionnalites">Fonctionnalités</a>
+                </nav>
+            </details>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <section class="hero" id="accueil">
+        <div class="container hero-content">
+
+            <p class="eyebrow">
+                MOBILITÉ & TÉLÉMATIQUE
+            </p>
+
+            <h1>
+                Prenez le<br>
+                contrôle de<br>
+                <span>la route.</span>
+            </h1>
+
+            <p class="hero-description">
+                Une plateforme intelligente pour gérer votre flotte,
+                simplifier vos locations et suivre les performances
+                de vos véhicules.
+            </p>
+
+            <div class="hero-actions">
+                <a href="/login.html" class="btn btn-primary">
+                    Accéder à DRYFT <span>↗</span>
+                </a>
+
+                <a href="#flotte" class="btn btn-outline">
+                    Découvrir la flotte
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="quick-section container">
+        <div class="quick-panel">
+
+            <div class="quick-item">
+                <span class="quick-label">Votre parc</span>
+                <strong>Gestion de flotte</strong>
+            </div>
+
+            <div class="quick-item">
+                <span class="quick-label">Vos opérations</span>
+                <strong>Locations multi-agences</strong>
+            </div>
+
+            <div class="quick-item">
+                <span class="quick-label">Vos véhicules</span>
+                <strong>Télématique OBD/GPS</strong>
+            </div>
+
+            <a href="/login.html" class="btn btn-dark">
+                Espace de gestion ↗
+            </a>
+
+        </div>
+    </section>
+
+    <section class="fleet-section" id="flotte">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NOS CATÉGORIES</p>
+                    <h2>À chaque trajet,<br>son véhicule.</h2>
+                </div>
+
+                <p class="section-description">
+                    Trois catégories adaptées aux différents besoins
+                    de mobilité et aux exigences de votre flotte.
+                </p>
+            </div>
+
+            <div class="fleet-grid">
+
+                <article class="fleet-card">
+                    <span class="category-label">ÉCONOMIQUE</span>
+
+                    <div class="fleet-info">
+                        <h3>L'essentiel.</h3>
+                        <p>Toyota Yaris · Renault Clio</p>
+                    </div>
+
+                    <div class="fleet-price">
+                        <strong>250 DH</strong>
+                        <span>/ jour</span>
+                    </div>
+
+                    <div class="fleet-details">
+                        <span>300 km / jour</span>
+                        <span>21 ans minimum</span>
+                    </div>
+                </article>
+
+                <article class="fleet-card">
+                    <span class="category-label">SUV</span>
+
+                    <div class="fleet-info">
+                        <h3>Plus de liberté.</h3>
+                        <p>Hyundai Tucson · Volkswagen Tiguan</p>
+                    </div>
+
+                    <div class="fleet-price">
+                        <strong>450 DH</strong>
+                        <span>/ jour</span>
+                    </div>
+
+                    <div class="fleet-details">
+                        <span>350 km / jour</span>
+                        <span>23 ans minimum</span>
+                    </div>
+                </article>
+
+                <article class="fleet-card premium-card">
+                    <span class="category-label">PREMIUM</span>
+
+                    <div class="fleet-info">
+                        <h3>L'exception.</h3>
+                        <p>BMW Série 3 · Mercedes-Benz Classe C</p>
+                    </div>
+
+                    <div class="fleet-price">
+                        <strong>850 DH</strong>
+                        <span>/ jour</span>
+                    </div>
+
+                    <div class="fleet-details">
+                        <span>400 km / jour</span>
+                        <span>25 ans minimum</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">LE CATALOGUE DRYFT</p>
+                <h2>Trouvez votre<br>prochain véhicule.</h2>
+            </div>
+
+            <p class="section-description">
+                De la citadine agile à la berline premium,
+                découvrez les modèles de notre flotte de démonstration.
+            </p>
+        </div>
+
+        <div class="catalogue-toolbar">
+
+            <div class="catalogue-filters" aria-label="Filtrer les véhicules">
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
+                <button class="filter-btn" data-filter="economique" aria-pressed="false">Économique</button>
+                <button class="filter-btn" data-filter="suv" aria-pressed="false">SUV</button>
+                <button class="filter-btn" data-filter="premium" aria-pressed="false">Premium</button>
+            </div>
+
+            <span id="catalogueCount" aria-live="polite">6 véhicules</span>
+
+        </div>
+
+        <div class="catalogue-grid">
+
+            <article class="catalogue-card" data-type="economique">
+                <div class="catalogue-photo photo-yaris" role="img" aria-label="Toyota Yaris"></div>
+                <div class="catalogue-info">
+                    <span>Économique</span>
+                    <h3>Toyota Yaris</h3>
+                    <p>300 km inclus par jour</p>
+                    <div class="catalogue-price"><strong>250 DH</strong> / jour</div>
+                </div>
+            </article>
+
+            <article class="catalogue-card" data-type="economique">
+                <div class="catalogue-photo photo-clio" role="img" aria-label="Renault Clio"></div>
+                <div class="catalogue-info">
+                    <span>Économique</span>
+                    <h3>Renault Clio</h3>
+                    <p>300 km inclus par jour</p>
+                    <div class="catalogue-price"><strong>250 DH</strong> / jour</div>
+                </div>
+            </article>
+
+            <article class="catalogue-card" data-type="suv">
+                <div class="catalogue-photo photo-tucson" role="img" aria-label="Hyundai Tucson"></div>
+                <div class="catalogue-info">
+                    <span>SUV</span>
+                    <h3>Hyundai Tucson</h3>
+                    <p>350 km inclus par jour</p>
+                    <div class="catalogue-price"><strong>450 DH</strong> / jour</div>
+                </div>
+            </article>
+
+            <article class="catalogue-card" data-type="suv">
+                <div class="catalogue-photo photo-tiguan" role="img" aria-label="Volkswagen Tiguan"></div>
+                <div class="catalogue-info">
+                    <span>SUV</span>
+                    <h3>Volkswagen Tiguan</h3>
+                    <p>350 km inclus par jour</p>
+                    <div class="catalogue-price"><strong>450 DH</strong> / jour</div>
+                </div>
+            </article>
+
+            <article class="catalogue-card" data-type="premium">
+                <div class="catalogue-photo photo-bmw" role="img" aria-label="BMW Série 3"></div>
+                <div class="catalogue-info">
+                    <span>Premium</span>
+                    <h3>BMW Série 3</h3>
+                    <p>400 km inclus par jour</p>
+                    <div class="catalogue-price"><strong>850 DH</strong> / jour</div>
+                </div>
+            </article>
+
+            <article class="catalogue-card" data-type="premium">
+                <div class="catalogue-photo photo-mercedes" role="img" aria-label="Mercedes-Benz Classe C"></div>
+                <div class="catalogue-info">
+                    <span>Premium</span>
+                    <h3>Mercedes-Benz Classe C</h3>
+                    <p>400 km inclus par jour</p>
+                    <div class="catalogue-price"><strong>850 DH</strong> / jour</div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="catalogue-bottom">
+            <p>Visuels illustratifs. Disponibilités consultables dans votre espace de gestion.</p>
+            <a href="/login.html" class="btn btn-dark">Consulter le parc ↗</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="road-showcase">
+
+    <div class="container road-content">
+
+        <p class="eyebrow">UNE MOBILITÉ SANS FRONTIÈRES</p>
+
+        <h2>La route.<br><span>Sans limites.</span></h2>
+
+        <p>
+            Gérez vos véhicules à travers plusieurs agences,
+            maîtrisez vos opérations et exploitez les données
+            de chaque trajet.
+        </p>
+
+        <a href="/login.html" class="btn btn-primary">
+            Découvrir mon espace ↗
+        </a>
+
+    </div>
+
+    <button class="road-motion" hidden aria-pressed="false">
+        Pause animation
+    </button>
+
+</section>
+
+<section class="journey-section">
+
+    <div class="container">
+
+        <p class="eyebrow">COMMENT ÇA MARCHE ?</p>
+        <h2>Une location. Trois étapes.</h2>
+
+        <ol class="journey-grid">
+
+            <li>
+                <h3>Réserver</h3>
+                <p>Choisissez le véhicule, le client, les dates et les agences de départ et de retour.</p>
+            </li>
+
+            <li>
+                <h3>Préparer le départ</h3>
+                <p>Établissez le contrat et enregistrez le kilométrage, le carburant et l'inspection.</p>
+            </li>
+
+            <li>
+                <h3>Clôturer la location</h3>
+                <p>Enregistrez le retour et retrouvez l'historique complet de la location.</p>
+            </li>
+
+        </ol>
+
+        <a href="/login.html" class="btn btn-dark">
+            Gérer mes locations ↗
+        </a>
+
+    </div>
+
+</section>
+
+<section class="feature-banner" id="fonctionnalites">
+        <div class="container feature-layout">
+
+            <div>
+                <p class="eyebrow">L'EXPÉRIENCE DRYFT</p>
+
+                <h2>
+                    La performance.<br>
+                    <span>Sous contrôle.</span>
+                </h2>
+
+                <p class="feature-intro">
+                    Centralisez vos opérations automobiles,
+                    de la réservation au retour du véhicule.
+                </p>
+
+                <a href="/login.html" class="btn btn-primary">
+                    Ouvrir mon espace ↗
+                </a>
+            </div>
+
+            <div class="feature-list">
+
+                <article>
+                    <h3>Gestion de flotte</h3>
+                    <p>Véhicules, disponibilités, catégories et agences.</p>
+                </article>
+
+                <article>
+                    <h3>Réservations et contrats</h3>
+                    <p>Organisation des départs, retours et inspections.</p>
+                </article>
+
+                <article>
+                    <h3>Télématique embarquée</h3>
+                    <p>Suivi kilométrique, données OBD et relevés GPS.</p>
+                </article>
+
+                <article>
+                    <h3>Sécurité et traçabilité</h3>
+                    <p>Gestion des permissions et journal des opérations.</p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+
+        <a href="/" class="logo">DRYFT<span>.</span></a>
+
+        <p>La maîtrise de votre flotte automobile.</p>
+
+        <span>© 2026 DRYFT</span>
+
+    </div>
+</footer>
+
+</body>
+</html>

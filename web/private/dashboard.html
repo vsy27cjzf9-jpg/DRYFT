@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DRYFT | Tableau de bord</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/workspace.css">
+
+    <script src="/workspace.js" defer></script>
+    <script src="/dashboard.js" defer></script>
+</head>
+
+<body class="workspace dashboard-page">
+
+    <aside class="sidebar app-sidebar" id="workspaceSidebar">
+
+        <div class="sidebar-head">
+
+            <a href="/" class="logo" aria-label="DRYFT - Accueil">
+                <span class="logo-full">DRYFT<b>.</b></span>
+                <span class="logo-short">D<b>.</b></span>
+            </a>
+
+            <button id="sidebarToggle"
+                    class="sidebar-toggle"
+                    type="button"
+                    aria-label="Réduire le menu"
+                    aria-expanded="true"
+                    aria-controls="workspaceMenu">
+                <span data-icon="menu"></span>
+            </button>
+
+        </div>
+
+        <div id="workspaceMenu" class="workspace-menu">
+
+            <nav aria-label="Menu de gestion">
+
+                <div class="nav-group">
+
+                    <p class="group-label">PILOTAGE</p>
+
+                    <a href="/dashboard" class="active" aria-current="page"
+                       aria-label="Tableau de bord" title="Tableau de bord">
+                        <span data-icon="dashboard"></span>
+                        <span class="nav-text">Tableau de bord</span>
+                    </a>
+
+                    <a href="#flotte" aria-label="État de la flotte"
+                       title="État de la flotte">
+                        <span data-icon="chart"></span>
+                        <span class="nav-text">État de la flotte</span>
+                    </a>
+
+                </div>
+
+                <div class="nav-group">
+
+                    <p class="group-label">OPÉRATIONS</p>
+
+                    <a href="/vehicules" aria-label="Véhicules" title="Véhicules">
+                        <span data-icon="car"></span>
+                        <span class="nav-text">Véhicules</span>
+                    </a>
+
+                    <a href="/clients" aria-label="Clients" title="Clients">
+                        <span data-icon="users"></span>
+                        <span class="nav-text">Clients</span>
+                    </a>
+
+                    <a href="/reservations" aria-label="Réservations" title="Réservations">
+                        <span data-icon="calendar"></span>
+                        <span class="nav-text">Réservations</span>
+                    </a>
+
+                    <a href="/locations" aria-label="Locations" title="Locations">
+                        <span data-icon="contract"></span>
+                        <span class="nav-text">Locations</span>
+                    </a>
+
+                </div>
+
+                <div class="nav-group">
+
+                    <p class="group-label">NAVIGATION</p>
+
+                    <a href="/" aria-label="Accueil" title="Accueil">
+                        <span data-icon="home"></span>
+                        <span class="nav-text">Accueil</span>
+                    </a>
+
+                </div>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <button class="logout" id="logout"
+                        aria-label="Déconnexion" title="Déconnexion">
+                    <span data-icon="logout"></span>
+                    <span class="nav-text">Déconnexion</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Tableau de bord</h1>
+                <p id="date"></p>
+            </div>
+
+            <button id="refresh" class="refresh">
+                <span data-icon="refresh"></span>
+                Actualiser
+            </button>
+
+        </header>
+
+        <section class="banner">
+
+            <div class="banner-content">
+
+                <h2>Pilotez votre flotte.</h2>
+
+                <p>
+                    Retrouvez vos indicateurs et gérez votre parc automobile
+                    depuis un seul espace.
+                </p>
+
+                <a class="dashboard-cta" href="/vehicules">
+                    Consulter le parc ↗
+                </a>
+
+            </div>
+
+        </section>
+
+        <div id="status" role="status"></div>
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <span class="stat-icon" data-icon="car"></span>
+                <p>Véhicules au total</p>
+                <strong id="total">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon" data-icon="check"></span>
+                <p>Disponibles</p>
+                <strong id="disponibles">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon" data-icon="contract"></span>
+                <p>En location</p>
+                <strong id="enLocation">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon" data-icon="maintenance"></span>
+                <p>En maintenance</p>
+                <strong id="maintenance">—</strong>
+            </article>
+
+        </section>
+
+        <section class="details" id="flotte">
+
+            <article class="panel">
+                <h2>Répartition de la flotte</h2>
+                <div id="distribution"></div>
+            </article>
+
+            <article class="panel availability">
+
+                <h2>Taux de disponibilité</h2>
+
+                <div class="circle" id="availabilityCircle">
+                    <div class="circle-inner">
+                        <strong id="availability">—</strong>
+                        <span>Disponibles</span>
+                    </div>
+                </div>
+
+            </article>
+
+        </section>
+
+        <section class="quick-actions">
+
+            <h2>Accès rapides</h2>
+
+            <div class="quick-grid">
+
+                <a href="/vehicules" class="action-card">
+                    <span class="stat-icon" data-icon="car"></span>
+                    <div>
+                        <h3>Gestion du parc</h3>
+                        <p>Consulter les véhicules</p>
+                    </div>
+                    <span>↗</span>
+                </a>
+
+                <a href="/reservations" class="action-card">
+                    <span class="stat-icon" data-icon="calendar"></span>
+                    <div>
+                        <h3>Réservations</h3>
+                        <p>Planifier une location</p>
+                    </div>
+                    <span>↗</span>
+                </a>
+
+                <a href="/locations" class="action-card">
+                    <span class="stat-icon" data-icon="contract"></span>
+                    <div>
+                        <h3>Contrats</h3>
+                        <p>Gérer les départs et retours</p>
+                    </div>
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
