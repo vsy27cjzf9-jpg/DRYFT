@@ -1,0 +1,52 @@
+#reservationDialog {
+    width: min(750px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+#reservationDialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+#reservationDialog h2 {
+    margin: 0 0 28px;
+}
+
+.estimate {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--lime);
+    padding: 20px;
+    border-radius: 8px;
+    color: var(--lime);
+    margin-top: 25px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.CONFIRMEE {
+    background: #344725;
+    color: var(--lime);
+}
+
+.CONVERTIE {
+    background: #243C57;
+    color: #93C5FD;
+}
+
+.ANNULEE,
+.EXPIREE {
+    background: #482A30;
+    color: #FCA5A5;
+}
+
+.EN_ATTENTE {
+    background: #493B20;
+    color: #FACC70;
+}

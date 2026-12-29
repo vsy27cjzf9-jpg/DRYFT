@@ -1,0 +1,292 @@
+﻿
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DRYFT | Contrats de location</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/vehicules.css">
+    <link rel="stylesheet" href="/locations.css">
+
+    <script src="/locations.js" defer></script>
+<link rel="stylesheet" href="/workspace.css"><script src="/workspace.js" defer></script></head>
+
+<body class="workspace">
+
+    <aside class="sidebar app-sidebar" id="workspaceSidebar">
+
+        <div class="sidebar-head">
+
+            <a href="/" class="logo" aria-label="DRYFT - Accueil">
+                <span class="logo-full">DRYFT<b>.</b></span>
+                <span class="logo-short">D<b>.</b></span>
+            </a>
+
+            <button id="sidebarToggle"
+                    class="sidebar-toggle"
+                    type="button"
+                    aria-label="Réduire le menu"
+                    aria-expanded="true"
+                    aria-controls="workspaceMenu">
+                <span data-icon="menu"></span>
+            </button>
+
+        </div>
+
+        <div id="workspaceMenu" class="workspace-menu">
+
+            <nav aria-label="Menu de gestion">
+
+                <div class="nav-group">
+
+                    <p class="group-label">PILOTAGE</p>
+
+                    <a href="/dashboard" 
+                       aria-label="Tableau de bord" title="Tableau de bord">
+                        <span data-icon="dashboard"></span>
+                        <span class="nav-text">Tableau de bord</span>
+                    </a>
+
+                    <a href="/dashboard#flotte" aria-label="État de la flotte"
+                       title="État de la flotte">
+                        <span data-icon="chart"></span>
+                        <span class="nav-text">État de la flotte</span>
+                    </a>
+
+                </div>
+
+                <div class="nav-group">
+
+                    <p class="group-label">OPÉRATIONS</p>
+
+                    <a href="/vehicules" aria-label="Véhicules" title="Véhicules">
+                        <span data-icon="car"></span>
+                        <span class="nav-text">Véhicules</span>
+                    </a>
+
+                    <a href="/clients" aria-label="Clients" title="Clients">
+                        <span data-icon="users"></span>
+                        <span class="nav-text">Clients</span>
+                    </a>
+
+                    <a href="/reservations" aria-label="Réservations" title="Réservations">
+                        <span data-icon="calendar"></span>
+                        <span class="nav-text">Réservations</span>
+                    </a>
+
+                    <a href="/locations" class="active" aria-current="page" aria-label="Locations" title="Locations">
+                        <span data-icon="contract"></span>
+                        <span class="nav-text">Locations</span>
+                    </a>
+
+                </div>
+
+                <div class="nav-group">
+
+                    <p class="group-label">NAVIGATION</p>
+
+                    <a href="/" aria-label="Accueil" title="Accueil">
+                        <span data-icon="home"></span>
+                        <span class="nav-text">Accueil</span>
+                    </a>
+
+                </div>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <button class="logout" id="logout"
+                        aria-label="Déconnexion" title="Déconnexion">
+                    <span data-icon="logout"></span>
+                    <span class="nav-text">Déconnexion</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Contrats de location</h1>
+                <p>Suivez les départs, les retours et les inspections.</p>
+            </div>
+
+            <a href="/reservations" class="primary-button">
+                Réservations
+            </a>
+
+        </header>
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <p>Total contrats</p>
+                <strong id="total">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <p>Préparés</p>
+                <strong id="prepares">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <p>Locations actives</p>
+                <strong id="actives">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <p>Clôturés</p>
+                <strong id="clotures">—</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="table-heading">
+                <h2>Contrats</h2>
+                <span id="nombre"></span>
+            </div>
+
+            <div class="filters">
+
+                <input id="recherche" type="search"
+                       placeholder="Contrat, véhicule...">
+
+                <select id="filtre">
+                    <option value="">Tous les statuts</option>
+                    <option value="PREPAREE">Préparé</option>
+                    <option value="ACTIVE">Actif</option>
+                    <option value="CLOTUREE">Clôturé</option>
+                    <option value="ANNULEE">Annulé</option>
+                </select>
+
+            </div>
+
+            <p id="message" role="status"></p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Contrat</th>
+                            <th>Véhicule</th>
+                            <th>Départ réel</th>
+                            <th>Retour réel</th>
+                            <th>Distance</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="locations"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <dialog id="inspectionDialog">
+
+        <form id="inspectionForm">
+
+            <h2 id="inspectionTitle"></h2>
+
+            <p id="inspectionVehicule"></p>
+
+            <input name="id" type="hidden">
+
+            <div class="form-grid">
+
+                <label>
+                    Kilométrage (km)
+                    <input name="kilometrage" type="number"
+                           min="0" required>
+                </label>
+
+                <label>
+                    Niveau de carburant (%)
+                    <input name="carburant" type="number"
+                           min="0" max="100" step="0.01" required>
+                </label>
+
+                <label>
+                    État du véhicule
+
+                    <select name="etat" required>
+                        <option value="">Sélectionner</option>
+                        <option value="BON_ETAT">Bon état</option>
+                        <option value="DOMMAGES_MINEURS">
+                            Dommages mineurs
+                        </option>
+                        <option value="DOMMAGES_MAJEURS">
+                            Dommages majeurs
+                        </option>
+                    </select>
+
+                </label>
+
+                <label>
+                    Observations
+                    <textarea name="observations"
+                              maxlength="1000"
+                              rows="4"></textarea>
+                </label>
+
+            </div>
+
+            <p id="formMessage" role="status"></p>
+
+            <div class="form-buttons">
+
+                <button type="button"
+                        id="annuler"
+                        class="refresh">
+                    Annuler
+                </button>
+
+                <button id="confirmer"
+                        type="submit"
+                        class="primary-button">
+                    Confirmer
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <dialog id="detailsDialog">
+
+        <h2>Détails du contrat</h2>
+
+        <div id="details" class="detail-grid"></div>
+
+        <div class="form-buttons">
+            <button id="fermerDetails" class="refresh">
+                Fermer
+            </button>
+        </div>
+
+    </dialog>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+#clientDialog {
+    width: min(720px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+#clientDialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+#clientDialog h2 {
+    margin: 0 0 30px;
+}
+
+.client-active {
+    color: var(--lime);
+    background: #344725;
+}
+
+.client-inactive {
+    color: #FCA5A5;
+    background: #482A30;
+}
